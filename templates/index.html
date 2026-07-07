@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>MPL Registration</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
+
+<style>
+
+body{
+
+background:
+linear-gradient(rgba(10,10,30,.85),
+rgba(10,10,30,.85)),
+
+url('/static/images/stadium-bg.jpg');
+
+background-size:cover;
+
+background-position:center;
+
+min-height:100vh;
+
+font-family:sans-serif;
+
+}
+
+
+.glass{
+
+backdrop-filter: blur(16px);
+
+background:
+rgba(30,41,59,.65);
+
+border:
+
+1px solid rgba(255,215,0,.2);
+
+box-shadow:
+
+0 0 35px rgba(255,215,0,.12);
+
+}
+
+.glow{
+
+box-shadow:
+
+0 0 20px #FFD700;
+
+}
+
+
+.watermark{
+
+position:absolute;
+
+font-size:180px;
+
+opacity:.03;
+
+font-weight:bold;
+
+top:35%;
+
+left:50%;
+
+transform:translate(-50%,-50%);
+
+color:#FFD700;
+
+pointer-events:none;
+
+}
+
+.btn-premium{
+
+background:
+
+linear-gradient(
+90deg,
+#6D28D9,
+#7C3AED,
+#FFD700
+);
+
+transition:.4s;
+
+}
+
+.btn-premium:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+
+0 0 25px #FFD700;
+
+}
+
+.avatar-preview{
+
+width:130px;
+
+height:130px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:3px solid #FFD700;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="watermark">
+
+MPL
+
+</div>
+
+
+<section class="py-10">
+
+<div class="max-w-3xl mx-auto px-4">
+
+<div class="glass rounded-3xl p-8">
+
+<div class="text-center">
+
+<img
+src="/static/images/logo.png"
+class="mx-auto h-24 mb-4">
+
+<div class="text-yellow-400 text-4xl">
+
+🏆
+
+</div>
+
+<h1 class="text-5xl font-bold text-white">
+
+MPL
+
+</h1>
+
+<p class="text-yellow-400">
+
+Mana Vuru Premier League – Season 2
+
+</p>
+
+<p class="text-gray-300">
+
+Official Player Registration Portal
+
+</p>
+
+</div>
+
+
+<form id="form"
+
+class="mt-8 space-y-5">
+
+
+<input
+
+id="name"
+
+type="text"
+
+placeholder="Full Name"
+
+class="input input-bordered w-full"
+
+required>
+
+
+
+<input
+
+id="age"
+
+type="number"
+
+placeholder="Age"
+
+class="input input-bordered w-full">
+
+
+<select id="size"
+
+class="select select-bordered w-full">
+
+<option>S</option>
+
+<option>M</option>
+
+<option>L</option>
+
+<option>XL</option>
+
+<option>XXL</option>
+
+<option>XXXL</option>
+
+</select>
+
+
+<select id="skill"
+
+class="select select-bordered w-full">
+
+<option>Batsman</option>
+
+<option>Bowler</option>
+
+<option>All-Rounder</option>
+
+</select>
+
+
+<select id="hand"
+
+class="select select-bordered w-full">
+
+<option>Right Handed</option>
+
+<option>Left Handed</option>
+
+</select>
+
+
+
+<div>
+
+<input
+
+type="file"
+
+id="photo"
+
+accept=".jpg,.jpeg,.png"
+
+class="file-input file-input-bordered w-full">
+
+
+<div class="flex justify-center mt-5">
+
+<img
+
+id="preview"
+
+src="https://via.placeholder.com/120"
+
+class="avatar-preview">
+
+</div>
+
+</div>
+
+
+
+<label class="flex gap-3">
+
+<input
+type="checkbox"
+
+id="availability">
+
+<span class="text-white">
+
+I am available for the entire MPL tournament including league matches, semi-finals and finals.
+
+</span>
+
+</label>
+
+
+
+<label class="flex gap-3">
+
+<input
+type="checkbox"
+
+required>
+
+<span class="text-white">
+
+I confirm that all information provided is correct.
+
+</span>
+
+</label>
+
+
+
+<button
+
+class="btn-premium w-full py-4 rounded-xl text-white text-lg font-bold">
+
+REGISTER FOR MPL SEASON 2
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<script src="/static/js/upload.js"></script>
+
+</body>
+
+</html>

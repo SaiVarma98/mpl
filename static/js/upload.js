@@ -225,11 +225,8 @@ form.addEventListener(
                 .getElementById("hand")
                 .value,
 
-            availability:
-
-                document
-                .getElementById("availability")
-                .checked,
+availability:
+document.getElementById("availability").checked,
 
             photo_url:
 

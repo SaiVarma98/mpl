@@ -214,16 +214,7 @@ def register():
 
                 ),
 
-            "availability":
-
-                data.get(
-
-                    "availability",
-
-                    False
-
-                ),
-
+"availability": data.get("availability"),
             "photo_url":
 
                 data.get(

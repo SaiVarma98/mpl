@@ -4,30 +4,37 @@
 <head>
 
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>MPL Registration</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
 
-<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
+<link
+href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css"
+rel="stylesheet">
 
 <style>
 
 body{
 
 background:
-linear-gradient(rgba(10,10,30,.85),
-rgba(10,10,30,.85)),
+linear-gradient(
+rgba(10,10,30,.85),
+rgba(10,10,30,.85)
+),
 
 url('/static/images/stadium-bg.jpg');
 
 background-size:cover;
-
 background-position:center;
+background-attachment:fixed;
 
 min-height:100vh;
 
 font-family:sans-serif;
+
+overflow-x:hidden;
 
 }
 
@@ -40,19 +47,17 @@ background:
 rgba(30,41,59,.65);
 
 border:
-
 1px solid rgba(255,215,0,.2);
 
 box-shadow:
-
 0 0 35px rgba(255,215,0,.12);
 
 }
 
+
 .glow{
 
 box-shadow:
-
 0 0 20px #FFD700;
 
 }
@@ -78,22 +83,31 @@ color:#FFD700;
 
 pointer-events:none;
 
+user-select:none;
+
 }
+
 
 .btn-premium{
 
 background:
 
 linear-gradient(
+
 90deg,
+
 #6D28D9,
+
 #7C3AED,
+
 #FFD700
+
 );
 
 transition:.4s;
 
 }
+
 
 .btn-premium:hover{
 
@@ -104,6 +118,7 @@ box-shadow:
 0 0 25px #FFD700;
 
 }
+
 
 .avatar-preview{
 
@@ -116,6 +131,99 @@ border-radius:50%;
 object-fit:cover;
 
 border:3px solid #FFD700;
+
+background:#1E293B;
+
+}
+
+
+.input,
+.select,
+.file-input{
+
+background:
+rgba(255,255,255,.05);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+color:white;
+
+}
+
+
+.input::placeholder{
+
+color:#CBD5E1;
+
+}
+
+
+.select{
+
+color:white;
+
+}
+
+
+.checkbox{
+
+accent-color:#FFD700;
+
+}
+
+
+@media(max-width:768px){
+
+.watermark{
+
+font-size:110px;
+
+top:28%;
+
+}
+
+.glass{
+
+padding:24px !important;
+
+}
+
+.avatar-preview{
+
+width:110px;
+height:110px;
+
+}
+
+h1{
+
+font-size:38px !important;
+
+}
+
+}
+
+
+@media(max-width:480px){
+
+.watermark{
+
+font-size:80px;
+
+}
+
+h1{
+
+font-size:32px !important;
+
+}
+
+.glass{
+
+padding:20px !important;
+
+}
 
 }
 
@@ -132,11 +240,12 @@ MPL
 </div>
 
 
-<section class="py-10">
+<section class="py-8 md:py-10">
 
 <div class="max-w-3xl mx-auto px-4">
 
 <div class="glass rounded-3xl p-8">
+
 
 <div class="text-center">
 
@@ -171,7 +280,9 @@ Official Player Registration Portal
 </div>
 
 
-<form id="form"
+<form
+
+id="form"
 
 class="mt-8 space-y-5">
 
@@ -201,26 +312,22 @@ placeholder="Age"
 class="input input-bordered w-full">
 
 
-<select id="size"
 
-class="select select-bordered w-full">
+<!-- Default T-Shirt Size -->
 
-<option>S</option>
+<input
 
-<option>M</option>
+type="hidden"
 
-<option>L</option>
+id="size"
 
-<option>XL</option>
-
-<option>XXL</option>
-
-<option>XXXL</option>
-
-</select>
+value="S">
 
 
-<select id="skill"
+
+<select
+
+id="skill"
 
 class="select select-bordered w-full">
 
@@ -233,13 +340,38 @@ class="select select-bordered w-full">
 </select>
 
 
-<select id="hand"
+
+<select
+
+id="hand"
 
 class="select select-bordered w-full">
 
 <option>Right Handed</option>
 
 <option>Left Handed</option>
+
+</select>
+
+
+
+<select
+
+id="availability"
+
+class="select select-bordered w-full">
+
+<option value="Yes" selected>
+
+Available for Tournament
+
+</option>
+
+<option value="Tentative">
+
+Tentative
+
+</option>
 
 </select>
 
@@ -264,7 +396,7 @@ class="file-input file-input-bordered w-full">
 
 id="preview"
 
-src="https://via.placeholder.com/120"
+src="/static/images/default-avatar.png"
 
 class="avatar-preview">
 
@@ -277,26 +409,13 @@ class="avatar-preview">
 <label class="flex gap-3">
 
 <input
+
 type="checkbox"
 
-id="availability">
+required
 
-<span class="text-white">
+class="checkbox checkbox-warning">
 
-I am available for the entire MPL tournament including league matches, semi-finals and finals.
-
-</span>
-
-</label>
-
-
-
-<label class="flex gap-3">
-
-<input
-type="checkbox"
-
-required>
 
 <span class="text-white">
 
